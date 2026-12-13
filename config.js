@@ -3,5 +3,5 @@
 // RELAY_URL: Render에 배포된 릴레이 주소
 window.AI_OFFICE_CONFIG = {
   GOOGLE_CLIENT_ID: "437911637683-nm5g853pkeu8kr6i0g2t0e5jro5gbpd5.apps.googleusercontent.com",
-  RELAY_URL: "",
+  RELAY_URL: "https://ai-office-relay-z4mm.onrender.com",
 };
