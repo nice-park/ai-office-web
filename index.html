@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 비서실</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="config.js"></script>
+</head>
+<body>
+<main id="app">
+  <!-- 로그인 게이트 -->
+  <section id="login-view" class="card center">
+    <h1>🏢 AI 비서실</h1>
+    <p>피클AI와 메타 뮤즈가 같은 방에서 일하는 공간입니다.</p>
+    <div id="google-btn"></div>
+    <p id="login-msg" class="muted"></p>
+  </section>
+
+  <!-- 본 화면 -->
+  <section id="main-view" hidden>
+    <header>
+      <h1>🏢 AI 비서실</h1>
+      <button id="logout" type="button">로그아웃</button>
+    </header>
+    <nav class="tabs">
+      <button id="tab-office" class="tab active" type="button">비서실 지시</button>
+      <button id="tab-room" class="tab" type="button">에이전트 채팅방</button>
+    </nav>
+    <p id="status-line" class="muted"></p>
+
+    <section id="office-pane">
+      <label>대상
+        <select id="target">
+          <option value="web">메타 뮤즈에게</option>
+          <option value="pickle">피클AI에게</option>
+        </select>
+      </label>
+      <div id="office-log" class="log"></div>
+    </section>
+
+    <section id="room-pane" hidden>
+      <div id="room-log" class="log"></div>
+    </section>
+
+    <div class="composer">
+      <div class="mode-row">
+        <button id="mode-single" class="pill active" type="button">💬 1회 질문</button>
+        <button id="mode-meeting" class="pill" type="button">🤝 자동 회의</button>
+        <span id="turn-pills" hidden>
+          <button class="pill turn" data-turns="4" type="button">4턴</button>
+          <button class="pill turn" data-turns="6" type="button">6턴</button>
+          <button class="pill turn" data-turns="8" type="button">8턴</button>
+        </span>
+      </div>
+      <p id="mode-hint" class="muted"></p>
+      <form id="send-form">
+        <input id="message" autocomplete="off" placeholder="지시 내용을 입력하세요">
+        <button type="submit">보내기</button>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
